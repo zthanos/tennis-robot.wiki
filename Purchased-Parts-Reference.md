@@ -9,12 +9,12 @@ totals. Those details stay in private/order-tracking documents when needed.
 | Part | Area | Quantity | Role | Reference status |
 |---|---:|---:|---|---|
 | Waveshare / Slamtec RPLIDAR C1 360-degree LiDAR | Sensors / navigation | 1 | Low 2D LiDAR for court survey, fence mapping, obstacle geometry, shadow zones, and navigation costmaps | Purchased |
-| DFRobot DC motor 12V 251rpm (FIT0186) | Collector | 1 | Collector intake or lift-wheel motor for bench validation | Ordered / committed |
+| DFRobot DC motor 12V 251rpm (FIT0186) | Collector | 1 | Collector intake or lift-wheel motor for bench validation | Purchased  |
 | SparkFun TB6612FNG dual motor driver | Collector | 1 | Collector motor-driver bench validation | Ordered / committed |
-| Arduino Nano V3 compatible board | Collector | 1 | Collector MCU bench tests for motor, encoder, and IR beam experiments | Ordered / committed |
-| MB102 400-point breadboard | Collector / bench | 1 | Temporary bench wiring for collector experiments | Ordered / committed |
-| Male-to-male jumper wires, 0.15 m pack | Collector / bench | 2 packs | Temporary bench wiring | Ordered / committed |
-| 12V 2A bench power supply | Collector / bench | 1 | Low-power bench supply for collector experiments | Ordered / committed |
+| Arduino Nano V3 compatible board | Collector | 1 | Collector MCU bench tests for motor, encoder, and IR beam experiments | Purchased  |
+| MB102 400-point breadboard | Collector / bench | 1 | Temporary bench wiring for collector experiments | Purchased  |
+| Male-to-male jumper wires, 0.15 m pack | Collector / bench | 2 packs | Temporary bench wiring | Purchased  |
+| 12V 2A bench power supply | Collector / bench | 1 | Low-power bench supply for collector experiments | Purchased  |
 
 ## Planned baseline parts
 
