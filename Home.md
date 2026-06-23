@@ -7,6 +7,7 @@ they are validated and merged.
 ## Current baseline pages
 
 - [4WD Robot Baseline](4WD-Robot-Baseline)
+- [Court Survey v2 Baseline](Court-Survey-v2-Baseline)
 - [Purchased Parts Reference](Purchased-Parts-Reference)
 
 ## Wiki policy
