@@ -10,7 +10,7 @@ totals. Those details stay in private/order-tracking documents when needed.
 |---|---:|---:|---|---|
 | Waveshare / Slamtec RPLIDAR C1 360-degree LiDAR | Sensors / navigation | 1 | Low 2D LiDAR for court survey, fence mapping, obstacle geometry, shadow zones, and navigation costmaps | Purchased |
 | DFRobot DC motor 12V 251rpm (FIT0186) | Collector | 1 | Collector intake or lift-wheel motor for bench validation | Purchased  |
-| SparkFun TB6612FNG dual motor driver | Collector | 1 | Collector motor-driver bench validation | Ordered / committed |
+| SparkFun TB6612FNG dual motor driver | Collector | 1 | Collector motor-driver bench validation | Purchased  |
 | Arduino Nano V3 compatible board | Collector | 1 | Collector MCU bench tests for motor, encoder, and IR beam experiments | Purchased  |
 | MB102 400-point breadboard | Collector / bench | 1 | Temporary bench wiring for collector experiments | Purchased  |
 | Male-to-male jumper wires, 0.15 m pack | Collector / bench | 2 packs | Temporary bench wiring | Purchased  |
