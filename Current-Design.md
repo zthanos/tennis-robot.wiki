@@ -1,6 +1,6 @@
 # Current Design
 
-Status: P2-89, 2026-10-22.
+Status: P2-89b, 2026-10-22.
 
 The robot is a 4WD skid-steer platform with a modular PETG v3 chassis and one
 shared, tilting pair of flywheels for both ball collection and launch.
@@ -18,6 +18,20 @@ Two nominal 200×50 pneumatic wheels were ordered as measurement samples. The
 seller reports 192 mm outer diameter, 48 mm tread width and 760 g mass; these
 are not physical measurements. The D5065 axis spacing will be adjustable, but
 the final range remains open until both wheels are received and measured.
+
+## Tilt mechanism
+
+The decided baseline is one existing FIT0186 driving a single-start Tr8×2
+screw through an offset 1:1 toothed belt. The older P16-50-256-12-S remains a
+compact fallback, not the current actuator. Calculated −3° to +20° travel is
+4.20 s ideal/no-load; use 4.5–6 s as the design range until torque, thermal,
+belt-efficiency, backdrive and backlash tests are complete.
+
+At +20° the actuator preloads mandatory symmetric seating stops. Launch load
+flows yoke → stops → arch, not through the screw. External endpoint switches
+at −3°/+20° provide homing and position confirmation; independent mechanical
+emergency stops are at −12°/+22°. A spring-retained manual transport pin is
+allowed only while stationary and unpowered.
 
 ## Ball path and basket
 
@@ -42,10 +56,24 @@ checks.
 ## Rear pod and electronics
 
 Rear pod v2 carries the Mega 2560, keyed perfboard, Pi 5, UGREEN power bank,
-MPU6050 and four external BTS7960 drivers. The verified Rev-C wiring/firmware
-mapping is drive-left, drive-right, intake-left and intake-right. The two intake
-channels each drive one FIT0186. Flywheel/D5065 controllers are separate and
-have not been selected.
+MPU6050 and four external BTS7960 drivers. Rev-C and the current firmware still
+implement drive-left, drive-right, intake-left and intake-right. The decided
+target allocation, not yet implemented, is:
+
+1. BTS #1: left drive pair, D5/D6, EN D30;
+2. BTS #2: right drive pair, D9/D10, EN D31;
+3. BTS #3: tilt FIT0186+Tr8×2, D44/D45, EN D40;
+4. BTS #4: spare, currently D46/D11, EN D42.
+
+Implementation requires the FIT0186 encoder on Mega pin-change inputs
+(A10/A11 is the least disruptive already-routed candidate), −3°/+20° endpoint
+switches with homing, direction-specific hardware interruption of R_EN/L_EN,
+stall detection from R_IS/L_IS and an initial roughly 60% PWM cap on the
+18–20 V Parkside supply. Rev-C currently bridges R_EN/L_EN and routes neither
+IS nor endpoint signals, so a reviewed netlist/harness and firmware change are
+required. No such change is authorized before the physical drive test.
+
+Flywheel/D5065 controllers are separate and have not been selected.
 
 Safety signals include E-stop D33, START D32, ARMED LED D34, break beams
 D36/D37 and PCA9685 support. Parkside X20V batteries/docks remain provisional
@@ -66,5 +94,8 @@ Ubuntu 26.04 development PC runs the same 24.04/Jazzy environment through
 
 Open physical gates are the PSU drive test, TPU-to-ball friction measurement,
 basket mockup/pile retention, ski hand test, control-panel proof load and the
-received wheel/Parkside measurements. Major purchases remain frozen until
-physical drive motion is confirmed, except inexpensive measurement samples.
+received wheel/Parkside measurements. Tilt implementation additionally needs
+the revised netlist/harness, firmware, endpoint/homing logic, directional
+hardware limits, IS thresholds and FIT0186/Tr8 current/thermal/backdrive tests.
+Major purchases remain frozen until physical drive motion is confirmed, except
+inexpensive measurement samples.
