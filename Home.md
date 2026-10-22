@@ -6,6 +6,8 @@ they are validated and merged.
 
 ## Current baseline pages
 
+- [Current Design](Current-Design)
+- [Design Decisions](Design-Decisions)
 - [4WD Robot Baseline](4WD-Robot-Baseline)
 - [Court Survey v2 Baseline](Court-Survey-v2-Baseline)
 - [Purchased Parts Reference](Purchased-Parts-Reference)
@@ -19,4 +21,3 @@ they are validated and merged.
   reference baselines.
 - Do not publish order numbers, payment details, seller-specific delivery
   notes, or cost totals here.
-

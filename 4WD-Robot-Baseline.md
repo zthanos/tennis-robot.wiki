@@ -12,12 +12,16 @@ MCU safety control.
 |---|---|
 | Drive base | 4WD skid-steer, four driven wheels, no caster dependency |
 | Motion MCU | Arduino Mega 2560 |
-| Motor drivers | Two BTS7960 / IBT-2 drivers for the first prototype, one per side |
+| Motor drivers | Four external BTS7960: drive-left/right + intake-left/right in Rev-C bring-up wiring |
 | Compute | Raspberry Pi 5 16GB with NVMe boot storage |
 | Primary survey sensor | Low 360-degree RPLIDAR C1 |
 | Camera role in survey | OAK-D confirms the net only; it does not define geometry |
 | Court geometry | LiDAR occupancy plus standard court dimensions from the net anchor |
 | Survey output | Court Knowledge Model v2 / `court_boundary.json` |
+
+The complete modular v3/P2-78 PETG chassis is printed. One pair/two HPI Baja
+170×80 drive wheels is confirmed; the other two require user confirmation.
+See [Current Design](Current-Design) for the shared flywheel and rear pod.
 
 ## Survey baseline
 
@@ -50,10 +54,9 @@ surveys move to an audit/archive table with a six-month retention period.
 
 Repository source-of-truth documents:
 
-- `docs/court-survey-v2-spec-el.md`
-- `docs/court-knowledge-model-specification.md`
-- `docs/motion-perfboard-wiring-el.md`
-- `docs/hardware-bom-el.md`
-- `docs/telemetry-architecture-el.md`
+- `docs/survey/court-survey-v2-spec-el.md`
+- `docs/survey/court-knowledge-model-specification.md`
+- `docs/hardware/unified-keyed-perfboard-wiring-el.md`
+- `docs/hardware/hardware-bom-el.md`
+- `docs/process/telemetry-architecture-el.md`
 - `arduino/motion/README.md`
-
