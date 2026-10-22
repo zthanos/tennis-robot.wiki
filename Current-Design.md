@@ -1,6 +1,6 @@
 # Current Design
 
-Status: P2-89b, 2026-10-22.
+Status: P2-89c, 2026-10-22.
 
 The robot is a 4WD skid-steer platform with a modular PETG v3 chassis and one
 shared, tilting pair of flywheels for both ball collection and launch.
@@ -18,6 +18,9 @@ Two nominal 200×50 pneumatic wheels were ordered as measurement samples. The
 seller reports 192 mm outer diameter, 48 mm tread width and 760 g mass; these
 are not physical measurements. The D5065 axis spacing will be adjustable, but
 the final range remains open until both wheels are received and measured.
+P2-53 used frozen Ø200×60 mm wheel solids, so the ordered tread is 12 mm
+narrower than that surrogate; lateral hub/cheek and clearance checks must be
+repeated after measurement.
 
 ## Tilt mechanism
 
@@ -32,6 +35,12 @@ flows yoke → stops → arch, not through the screw. External endpoint switches
 at −3°/+20° provide homing and position confirmation; independent mechanical
 emergency stops are at −12°/+22°. A spring-retained manual transport pin is
 allowed only while stationary and unpowered.
+
+Primary position feedback is an AS5600 (`0x36`) on the hinge for absolute
+angle. The endpoint switches provide independent homing/reference and
+confirmation. The FIT0186 encoder is optional diagnostic feedback only.
+Tr8/nut, belt hardware, AS5600/magnet, endpoint switches and the regulated
+12 V stage have not been purchased; they are planned after the drive test.
 
 ## Ball path and basket
 
@@ -65,13 +74,20 @@ target allocation, not yet implemented, is:
 3. BTS #3: tilt FIT0186+Tr8×2, D44/D45, EN D40;
 4. BTS #4: spare, currently D46/D11, EN D42.
 
-Implementation requires the FIT0186 encoder on Mega pin-change inputs
-(A10/A11 is the least disruptive already-routed candidate), −3°/+20° endpoint
-switches with homing, direction-specific hardware interruption of R_EN/L_EN,
-stall detection from R_IS/L_IS and an initial roughly 60% PWM cap on the
-18–20 V Parkside supply. Rev-C currently bridges R_EN/L_EN and routes neither
-IS nor endpoint signals, so a reviewed netlist/harness and firmware change are
-required. No such change is authorized before the physical drive test.
+Implementation uses AS5600 absolute angle on shared I²C D20/D21 and −3°/+20°
+endpoint switches, direction-specific hardware interruption of R_EN/L_EN and
+stall detection from R_IS/L_IS. Only if the optional motor encoder is fitted
+does it need Mega pin-change inputs; A10/A11 is the least disruptive routed
+candidate. IS needs bench calibration and complements fuse/timeout; it is not
+a validated precision current loop. Rev-C currently bridges R_EN/L_EN and
+routes neither IS nor endpoint signals, so a reviewed netlist/harness and
+firmware change are required.
+
+BTS #3/FIT0186 uses a separate fused regulated 12 V rail from the Parkside
+power tree. Rev-C carries no motor power. Raw Parkside voltage with a duty cap
+is only a temporary contingency, not the baseline. The suitable DC-DC stage
+has not been selected or purchased. No implementation change is authorized
+before the physical drive test.
 
 Flywheel/D5065 controllers are separate and have not been selected.
 
@@ -96,6 +112,7 @@ Open physical gates are the PSU drive test, TPU-to-ball friction measurement,
 basket mockup/pile retention, ski hand test, control-panel proof load and the
 received wheel/Parkside measurements. Tilt implementation additionally needs
 the revised netlist/harness, firmware, endpoint/homing logic, directional
-hardware limits, IS thresholds and FIT0186/Tr8 current/thermal/backdrive tests.
+hardware limits, AS5600 calibration, regulated 12 V stage, IS thresholds and
+FIT0186/Tr8 current/thermal/backdrive tests.
 Major purchases remain frozen until physical drive motion is confirmed, except
 inexpensive measurement samples.
