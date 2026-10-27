@@ -27,7 +27,8 @@ experimental evidence remain in the repository documentation.
 - **2026-10-13 — basket capacity.** Design for 45, but require 40 in the
   physical test; 41–45 are best-effort.
 - **2026-10-17 — R75/75 and closed front basket.** Tilted arch, deflector,
-  upright wall and fail-closed feed door replaced the older arrangement.
+  four mesh sides and one fail-closed 80×80 feed door replaced the older
+  arrangement; final front-wall detail remains mockup-gated.
 
 ## Physical-build discipline
 
@@ -45,4 +46,12 @@ experimental evidence remain in the repository documentation.
 - **2026-10-22 — M3 heat-set inserts.** Allowed for moderate-load holders and
   docks, never as a substitute for main through-bolted M4 joints.
 - **2026-10-22 — pneumatic flywheel samples.** Seller-reported 192 mm diameter
-  implies adjustable D5065 axis spacing; final range is open pending measurement.
+  requires adjustable D5065 axis spacing; final range is open pending measurement.
+- **2026-10-23 — local START arming.** D32 may arm the Mega locally from
+  DISARMED only with closed E-stop and valid CPR; host arming remains available.
+- **2026-10-25 — AS5600 AZ1.** The purchased board is configured for 3.3 V;
+  remove the 0-ohm R1 on one sample before its approved 5 V trial.
+- **2026-10-26 — P2-93 endpoint choice A.** Keep the arch unchanged and put
+  the endpoint cassette on the moving yoke. Trigger about 1° before each hard
+  stop, preserve roller overtravel and use separate Mega-sense and NC
+  direction-cutoff contacts so impact load never reaches a microswitch.

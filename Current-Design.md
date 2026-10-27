@@ -1,6 +1,6 @@
 # Current Design
 
-Status: P2-89c, 2026-10-22.
+Status: P2-93, 2026-10-27.
 
 The robot is a 4WD skid-steer platform with a modular PETG v3 chassis and one
 shared, tilting pair of flywheels for both ball collection and launch.
@@ -39,15 +39,18 @@ allowed only while stationary and unpowered.
 Primary position feedback is an AS5600 (`0x36`) on the hinge for absolute
 angle. The endpoint switches provide independent homing/reference and
 confirmation. The FIT0186 encoder is optional diagnostic feedback only.
-Tr8/nut, belt hardware, AS5600/magnet, endpoint switches and the regulated
-12 V stage have not been purchased; they are planned after the drive test.
+FIT0186, KFL08, Tr8 nut, GT2 parts and microswitches have arrived but remain
+measurement-gated. AS5600 kit AZ1 was ordered on 2026-10-25; the board is
+configured for 3.3 V and one sample will have its 0-ohm R1 removed before a
+5 V trial. The regulated 12 V stage remains open.
 
 ## Ball path and basket
 
 - R75/75° passive ski with P2-85 brackets and wall forks.
 - Selector rails at Y±55 mm.
 - Tilted sensor arch and deflector.
-- Upright front wall, top Z235, with a fail-closed 80×80 mm feed door.
+- Four mesh sides. Only the fail-closed 80×80 mm door is a solid feed path;
+  final front-wall detail remains gated by the basket mockup.
 - Basket designed for 45 balls; physical acceptance is 40 mandatory and
   balls 41–45 best-effort until the cardboard mockup/pile-retention test.
 
@@ -91,9 +94,17 @@ before the physical drive test.
 
 Flywheel/D5065 controllers are separate and have not been selected.
 
+The measured UGREEN is 115×45×45 mm. P2-90b uses side-installable split caps
+and a rear retainer; the P2-90d side frames are printed and assembled with
+open post cups, 36×24 load spines and support-free roofs.
+
 Safety signals include E-stop D33, START D32, ARMED LED D34, break beams
 D36/D37 and PCA9685 support. Parkside X20V batteries/docks remain provisional
 and have not been purchased.
+
+Since 2026-10-23, START locally arms the Mega from DISARMED only with closed
+E-stop and valid CPR. The no-motor guide uses `scripts/bench_check_mega.py`
+and `scripts/mega_buttons_panel.py`.
 
 M3 Ruthex heat-set inserts are allowed for moderate-load covers, holders and
 docks. Main load-bearing M4 joints remain through-bolted with washers and nyloc
@@ -101,8 +112,10 @@ nuts.
 
 ## Body, runtime and open gates
 
-Concept F is selected. Rear panels are designed but remain on print hold;
-side/front panels wait for the basket mockup.
+Concept F is the only active body concept. Exact P2-86b rear panels remain on
+print hold; side/front panels wait for the basket mockup. P2-93 released the
+first arch/tilt print wave. The moving flywheel module remains concept-level
+until the ordered wheels and D5065 interfaces are measured.
 
 Canonical runtime is native Ubuntu 24.04 + ROS 2 Jazzy + Gazebo Harmonic. The
 Ubuntu 26.04 development PC runs the same 24.04/Jazzy environment through
